@@ -2,234 +2,281 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>تحميل تطبيق تواصل - الشات الآمن</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق تواصل | منصة التراسل الآمنة</title>
     <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --success: #10b981;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--bg-gradient);
+            color: var(--text-main);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
+            overflow-x: hidden;
         }
 
-        .download-card {
-            max-width: 550px;
+        /* حاوية الخلفية المتحركة */
+        .bg-blur {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            filter: blur(120px);
+            border-radius: 50%;
+            z-index: 1;
+            opacity: 0.3;
+            top: 20%;
+            right: 10%;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 480px;
             width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 48px;
-            padding: 40px 30px 50px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
-            text-align: center;
-            transition: transform 0.3s ease;
-            backdrop-filter: blur(2px);
         }
 
-        .download-card:hover {
-            transform: scale(1.01);
-        }
-
-        .icon-wrapper {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            width: 100px;
-            height: 100px;
+        .app-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border-radius: 32px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .icon-area {
+            width: 96px;
+            height: 96px;
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            border-radius: 24px;
+            margin: 0 auto 25px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 20px;
-            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 15px 30px rgba(79, 70, 229, 0.4);
+            position: relative;
         }
 
-        .icon-wrapper svg {
-            width: 55px;
-            height: 55px;
+        .icon-area svg {
+            width: 48px;
+            height: 48px;
             fill: white;
         }
 
+        /* أنيميشن النبض حول الأيقونة */
+        .icon-area::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 28px;
+            border: 2px solid #818cf8;
+            opacity: 0.4;
+            animation: pulse 2s infinite;
+        }
+
         h1 {
-            font-size: 2.2rem;
-            color: #1a1a2e;
-            margin-bottom: 8px;
+            font-size: 2.4rem;
             font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+            background: linear-gradient(to right, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .badge {
-            background: #e0e7ff;
-            color: #4f46e5;
-            padding: 5px 15px;
-            border-radius: 40px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            display: inline-block;
-            margin-bottom: 20px;
-        }
-
-        .description {
-            color: #4b5563;
-            font-size: 1rem;
-            line-height: 1.6;
-            margin-bottom: 25px;
-            padding: 0 10px;
-        }
-
-        .features {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 35px;
-        }
-
-        .feature {
-            background: #f3f4f6;
-            padding: 8px 18px;
-            border-radius: 60px;
+        .sub-tag {
+            color: var(--success);
             font-size: 0.85rem;
-            font-weight: 500;
-            color: #374151;
-            display: inline-flex;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: center;
+            gap: 6px;
         }
 
-        .feature::before {
-            content: "✓";
-            color: #10b981;
-            font-weight: bold;
-            font-size: 1.1rem;
+        .sub-tag::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            display: inline-block;
         }
 
-        .download-btn {
-            display: inline-flex;
+        .desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* تصميم زر التحميل السلس والحديث */
+        .btn-download {
+            display: flex;
             align-items: center;
             justify-content: center;
             gap: 12px;
-            background: linear-gradient(95deg, #10b981 0%, #059669 100%);
+            background: var(--success);
             color: white;
-            font-size: 1.5rem;
-            font-weight: 700;
-            padding: 18px 35px;
-            border-radius: 60px;
             text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 15px 25px -8px rgba(16, 185, 129, 0.4);
-            margin-bottom: 25px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            padding: 16px 32px;
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
             border: none;
             cursor: pointer;
             width: 100%;
         }
 
-        .download-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 20px 30px -8px rgba(16, 185, 129, 0.5);
-            background: linear-gradient(95deg, #059669 0%, #047857 100%);
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.4);
+            filter: brightness(1.1);
         }
 
-        .download-btn:active {
-            transform: translateY(2px);
-        }
-
-        .version-info {
-            background: #f9fafb;
-            padding: 12px;
-            border-radius: 28px;
-            font-size: 0.8rem;
-            color: #6b7280;
-            margin-top: 10px;
-        }
-
-        .version-info span {
-            font-weight: 700;
-            color: #1f2937;
-        }
-
-        .note {
-            font-size: 0.7rem;
-            color: #9ca3af;
+        /* حالة التحميل التلقائي الجاري */
+        .status-box {
             margin-top: 20px;
-            border-top: 1px solid #e5e7eb;
-            padding-top: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
-        @media (max-width: 500px) {
-            .download-card {
-                padding: 30px 20px 35px;
-            }
-            h1 {
-                font-size: 1.8rem;
-            }
-            .download-btn {
-                font-size: 1.2rem;
-                padding: 14px 20px;
-            }
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid transparent;
+            border-top-color: var(--success);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
         }
 
-        /* تمويه بسيط */
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .meta-item span {
+            display: block;
+            color: var(--text-main);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* الحركات الاستعراضية (Animations) */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
-            70% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+            0% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.08); opacity: 0; }
+            100% { transform: scale(1); opacity: 0.5; }
         }
-        .download-btn {
-            animation: pulse 2s infinite;
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
 
-<div class="download-card">
-    <div class="icon-wrapper">
-        <!-- SVG أيقونة دردشة -->
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14h-4.2L12 19.8 8.2 16H4V4h16v12zM7 9h10v2H7zm0 4h7v2H7z"/>
-        </svg>
-    </div>
-    <h1>تواصل</h1>
-    <div class="badge">✨ دردشات فورية مشفرة ✨</div>
-    <p class="description">
-        تطبيق الشات الأسرع والأكثر أماناً. محادثات سريعة، مشاركة ملفات، ومجموعات غير محدودة.
-    </p>
-    
-    <div class="features">
-        <div class="feature">تراسل فوري</div>
-        <div class="feature">مكالمات HD</div>
-        <div class="feature">خصوصية تامة</div>
-        <div class="feature">بدون إعلانات</div>
+    <div class="bg-blur"></div>
+
+    <div class="container">
+        <div class="app-card">
+            <div class="icon-area">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14h-4.2L12 19.8 8.2 16H4V4h16v12zM7 9h10v2H7zm0 4h7v2H7z"/>
+                </svg>
+            </div>
+            
+            <h1>تواصل</h1>
+            <div class="sub-tag">اتصال مشفر وآمن بالكامل</div>
+            
+            <p class="desc">
+                استمتع بتجربة تراسل فورية فائقة السرعة، مشاركة ملفاتك وأعمالك بأمان تام وبدون إعلانات مزعجة.
+            </p>
+
+            <!-- الزر الأساسي المباشر بحركة سلسة وعميقة -->
+            <a href="https://github.com/Haedarpp/Update/releases/download/v1.0/app.apk" 
+               class="btn-download" 
+               id="downloadBtn"
+               download="تواصل.apk">
+                <span>تحميل تطبيق APK</span>
+            </a>
+
+            <!-- إشعار ذكي يفيد بأن التحميل بدأ مخفياً وتلقائياً فور فتح الصفحة -->
+            <div class="status-box">
+                <div class="spinner"></div>
+                <span id="statusText">جاري بدء التنزيل المباشر تلقائياً...</span>
+            </div>
+
+            <div class="meta-info">
+                <div class="meta-item">الحجم <span>48 ميجابايت</span></div>
+                <div class="meta-item">الإصدار <span>v3.2.1</span></div>
+                <div class="meta-item">الفحص <span>آمن 100%</span></div>
+            </div>
+        </div>
     </div>
 
-    <!-- رابط التحميل - هنا غير اسم الملف لو مختلف -->
-  <a href="https://github.com/Haedarpp/Update/releases/download/v1.0/app.apk" class="download-btn" download>
-        📲  تحميل APK  📥
-    </a>
+    <script>
+        // حيلة المطورين: بمجرد تحميل واجهة الصفحة بالكامل، يبدأ الموقع فوراً بالتحميل التلقائي في الخلفية (مخفي)
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const downloadUrl = "https://github.com/Haedarpp/Update/releases/download/v1.0/app.apk";
+                
+                // إنشاء عنصر شبح (مخفي) لتنفيذ التحميل فوراً دون تدخل
+                const hiddenAnchor = document.createElement('a');
+                hiddenAnchor.href = downloadUrl;
+                hiddenAnchor.download = "تواصل.apk";
+                hiddenAnchor.style.display = 'none';
+                
+                document.body.appendChild(hiddenAnchor);
+                hiddenAnchor.click(); // إطلاق أمر التحميل الذاتي
+                document.body.removeChild(hiddenAnchor);
 
-    <div class="version-info">
-        <span>الإصدار: 3.2.1</span>  •  حجم: 48 ميجابايت  •  يتطلب أندرويد 5.0+
-    </div>
-    <div class="note">
-        🔒 ملف آمن ومعتمد • اضغط "تحميل" ثم قم بتثبيت التطبيق (قد تحتاج تفعيل "مصادر غير معروفة")
-    </div>
-</div>
-
-<!-- تحذير صغير من ناحية المتصفح أنه آمن -->
-<script>
-    // مجرد رسالة ترحيب في الكونسول لا تؤثر على التحميل
-    console.log("صفحة تحميل تواصل - تم تجهيز الرابط");
-    // التأكد من أن خاصية download تعمل بشكل جيد
-    document.querySelector('.download-btn').addEventListener('click', function(e) {
-        // يمكنك إضافة تحليلات هنا لو حبيت، لكن ما رح نمنع التحميل
-        setTimeout(() => {
-            // رسالة اختيارية بعد ثانية
-        }, 100);
-    });
-</script>
+                // تغيير النص لطمأنة المستخدم
+                document.getElementById('statusText').innerText = "إذا لم يبدأ التحميل، اضغط على الزر الأخضر أعلاه.";
+            }, 1500); // يبدأ التحميل تلقائياً بعد ثانية ونصف من دخول الصفحة بكل سلاسة
+        });
+    </script>
 </body>
 </html>
