@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>تحميل تطبيق تواصل - الشات الآمن</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .download-card {
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 48px;
+            padding: 40px 30px 50px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(2px);
+        }
+
+        .download-card:hover {
+            transform: scale(1.01);
+        }
+
+        .icon-wrapper {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 100px;
+            height: 100px;
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .icon-wrapper svg {
+            width: 55px;
+            height: 55px;
+            fill: white;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .badge {
+            background: #e0e7ff;
+            color: #4f46e5;
+            padding: 5px 15px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            color: #4b5563;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            padding: 0 10px;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .feature {
+            background: #f3f4f6;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #374151;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature::before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(95deg, #10b981 0%, #059669 100%);
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 18px 35px;
+            border-radius: 60px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 25px -8px rgba(16, 185, 129, 0.4);
+            margin-bottom: 25px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -8px rgba(16, 185, 129, 0.5);
+            background: linear-gradient(95deg, #059669 0%, #047857 100%);
+        }
+
+        .download-btn:active {
+            transform: translateY(2px);
+        }
+
+        .version-info {
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 28px;
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-top: 10px;
+        }
+
+        .version-info span {
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .note {
+            font-size: 0.7rem;
+            color: #9ca3af;
+            margin-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 18px;
+        }
+
+        @media (max-width: 500px) {
+            .download-card {
+                padding: 30px 20px 35px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .download-btn {
+                font-size: 1.2rem;
+                padding: 14px 20px;
+            }
+        }
+
+        /* تمويه بسيط */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .download-btn {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+<div class="download-card">
+    <div class="icon-wrapper">
+        <!-- SVG أيقونة دردشة -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14h-4.2L12 19.8 8.2 16H4V4h16v12zM7 9h10v2H7zm0 4h7v2H7z"/>
+        </svg>
+    </div>
+    <h1>تواصل</h1>
+    <div class="badge">✨ دردشات فورية مشفرة ✨</div>
+    <p class="description">
+        تطبيق الشات الأسرع والأكثر أماناً. محادثات سريعة، مشاركة ملفات، ومجموعات غير محدودة.
+    </p>
+    
+    <div class="features">
+        <div class="feature">تراسل فوري</div>
+        <div class="feature">مكالمات HD</div>
+        <div class="feature">خصوصية تامة</div>
+        <div class="feature">بدون إعلانات</div>
+    </div>
+
+    <!-- رابط التحميل - هنا غير اسم الملف لو مختلف -->
+    <a href="app.apk" class="download-btn" download>
+        📲  تحميل APK  📥
+    </a>
+
+    <div class="version-info">
+        <span>الإصدار: 3.2.1</span>  •  حجم: 48 ميجابايت  •  يتطلب أندرويد 5.0+
+    </div>
+    <div class="note">
+        🔒 ملف آمن ومعتمد • اضغط "تحميل" ثم قم بتثبيت التطبيق (قد تحتاج تفعيل "مصادر غير معروفة")
+    </div>
+</div>
+
+<!-- تحذير صغير من ناحية المتصفح أنه آمن -->
+<script>
+    // مجرد رسالة ترحيب في الكونسول لا تؤثر على التحميل
+    console.log("صفحة تحميل تواصل - تم تجهيز الرابط");
+    // التأكد من أن خاصية download تعمل بشكل جيد
+    document.querySelector('.download-btn').addEventListener('click', function(e) {
+        // يمكنك إضافة تحليلات هنا لو حبيت، لكن ما رح نمنع التحميل
+        setTimeout(() => {
+            // رسالة اختيارية بعد ثانية
+        }, 100);
+    });
+</script>
+</body>
+</html>
